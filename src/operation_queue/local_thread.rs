@@ -4,6 +4,12 @@
 
 //! Non-`Send` variant of the queue's operation traits, used when the `send`
 //! feature is disabled.
+//!
+//! This module is only public in the documentation, so that both variants can
+//! be browsed regardless of which one is enabled. Do not import from it
+//! directly: use `QueuedOperation` and `ErasedQueuedOperation` from the
+//! [crate root](crate), which resolve to this variant when the `send` feature
+//! is disabled.
 
 use std::{fmt::Debug, future::Future, pin::Pin};
 
@@ -43,4 +49,4 @@ where
 
 /// The type used to spawn a runner's loop, e.g. `tokio::task::spawn_local`.
 /// Must not be blocking.
-pub(crate) type SpawnTaskFn = fn(Pin<Box<dyn Future<Output = ()>>>);
+pub type SpawnTaskFn = fn(Pin<Box<dyn Future<Output = ()>>>);
